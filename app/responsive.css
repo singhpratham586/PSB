@@ -1,0 +1,550 @@
+@layer adapt {
+  @media (min-width: 1800px) {
+    .hero-foot {
+      padding-inline: 1vw;
+    }
+  }
+  @media (max-aspect-ratio: 13/10) {
+    .art-1 {
+      --position: 59% 20%;
+    }
+    .art-1 .panorama {
+      left: 5%;
+      width: 110%;
+    }
+    .ronin {
+      left: 75%;
+      height: 46vw;
+      bottom: 0;
+    }
+    .intro {
+      max-width: 46vw;
+    }
+    .hero-copy {
+      margin-top: 0;
+    }
+    h1 {
+      font-size: 8.8vw;
+    }
+  }
+  @media (max-width: 1100px) {
+    :root {
+      --edge: 3.6vw;
+      --pad: 5.1vw;
+    }
+    header nav {
+      gap: 2.2vw;
+    }
+    header nav a {
+      font-size: 13px;
+    }
+    .brand {
+      font-size: 23px;
+      gap: 8px;
+    }
+    .brand img {
+      width: 43px;
+    }
+    .hero-actions .btn {
+      min-height: 51px;
+      padding-inline: 19px;
+    }
+    .about-copy,
+    .timeline,
+    .recognition {
+      width: 62%;
+    }
+    .contact-layout {
+      grid-template-columns: 42% 49%;
+    }
+    .fields {
+      display: grid;
+      gap: 18px;
+    }
+    .intro {
+      font-size: 16px;
+      max-width: 47vw;
+    }
+  }
+  @media (max-width: 930px) {
+    header,
+    .scrolled header {
+      height: 77px;
+    }
+    .menu {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      position: relative;
+      margin-left: 15px;
+    }
+    .contact-link {
+      margin-left: auto;
+      padding: 0 14px;
+      min-height: 38px;
+      gap: 12px;
+    }
+    header nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: 10px 7vw 25px;
+      background: #0b0c10fa;
+      max-height: calc(100dvh - 77px);
+      overflow: auto;
+    }
+    header nav.open {
+      display: block;
+    }
+    header nav a,
+    header nav a:last-child {
+      font-family: var(--serif);
+      font-size: 22px;
+      display: block;
+      border-bottom: 1px solid #fff1;
+      padding-block: 13px;
+    }
+    header nav a:after {
+      display: none;
+    }
+    header nav a[aria-current] {
+      color: #f15455;
+    }
+    .dismiss {
+      display: block;
+      position: fixed;
+      z-index: 14;
+      inset: 0;
+      background: #08080ca6;
+    }
+    .hero-copy .eyebrow {
+      letter-spacing: 0.18em;
+    }
+    .hero-actions {
+      gap: 12px;
+    }
+    .hero-actions .btn {
+      font-size: 13px;
+      padding-inline: 16px;
+      gap: 11px;
+    }
+    .project-grid {
+      grid-template-columns: 1fr;
+    }
+    .project {
+      flex-direction: row;
+      align-items: center;
+    }
+    .thumbnail {
+      width: 43%;
+      border: 0;
+      margin-left: 14px;
+    }
+    .project-type {
+      font-size: 9px;
+    }
+    .project-copy {
+      padding: 20px;
+    }
+    .read {
+      padding-top: 13px;
+    }
+    .about-copy,
+    .timeline,
+    .recognition {
+      width: 68%;
+    }
+    .art-6 .panorama {
+      left: 33%;
+      width: 75%;
+    }
+    .art-6 .shade,
+    .art-3 .shade,
+    .art-2 .shade {
+      background:
+        linear-gradient(90deg, #090a0ffc, #080a10df 45%, #07080d4d 90%),
+        linear-gradient(#08090ded, transparent 37%, #090a0db0);
+    }
+    .contact-layout {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .contact-info > p {
+      max-width: 22em;
+    }
+    .art-7 .panorama {
+      width: 100%;
+      left: 0;
+    }
+    .art-7 .shade {
+      background:
+        linear-gradient(90deg, #0b0b11f0, #0b0b115c),
+        linear-gradient(#0b0b119c, transparent 45%, #0b0b119c);
+    }
+    .fields {
+      display: flex;
+    }
+  }
+  @media (max-width: 700px), (max-aspect-ratio: 3/4) and (max-width: 990px) {
+    :root {
+      --pad: 6.1vw;
+      --edge: 5.4vw;
+    }
+    .frame {
+      padding: 100px var(--pad) 82px;
+    }
+    .markers {
+      display: none;
+    }
+    #home .frame {
+      padding-block: 0;
+    }
+    .hero-wrap {
+      padding-top: 110px;
+    }
+    .hero-copy {
+      width: 100%;
+    }
+    h1 {
+      line-height: 1.08;
+    }
+    .intro {
+      font-size: 15px;
+      max-width: 88%;
+      font-weight: 500;
+      line-height: 1.65;
+    }
+    .eyebrow,
+    .hero-copy .eyebrow {
+      gap: 10px;
+      font-size: 10px;
+      letter-spacing: 0.155em;
+    }
+    .eyebrow span {
+      width: 26px;
+    }
+    .hero-actions {
+      margin-top: 27px;
+      flex-wrap: nowrap;
+    }
+    .hero-actions .btn {
+      min-height: 49px;
+      padding-inline: 16px;
+      font-size: 13px;
+    }
+    .hero-foot {
+      bottom: 25px;
+      padding-inline: var(--pad);
+    }
+    .scroll-link,
+    .sound > span:nth-child(2) {
+      display: none;
+    }
+    .controls,
+    .scrolled .controls {
+      bottom: 25px;
+      right: var(--pad);
+      gap: 10px;
+    }
+    .socials {
+      gap: 14px;
+    }
+    .socials a {
+      font-size: 13px;
+      gap: 7px;
+    }
+    .socials svg:last-child {
+      display: none;
+    }
+    .wave {
+      gap: 2px;
+      padding: 8px;
+    }
+    .pause {
+      padding-left: 9px;
+    }
+    .heading {
+      margin-bottom: 30px;
+    }
+    h2 {
+      font-size: clamp(39px, 8.7vw, 55px);
+    }
+    .about-copy,
+    .timeline,
+    .recognition {
+      width: 100%;
+    }
+    .about-copy .lead {
+      font-size: 22px;
+    }
+    .art-6 .panorama {
+      width: 100%;
+      left: 0;
+      mask-image: none;
+    }
+    .timeline li {
+      padding-left: 22px;
+    }
+    .flow {
+      display: grid;
+    }
+    .flow svg {
+      transform: rotate(90deg);
+      top: calc(100% + 6px);
+      left: calc(50% - 8px);
+    }
+    .flow li {
+      padding: 8px;
+    }
+    .case-links .btn {
+      padding: 0 12px;
+      font-size: 13px;
+      gap: 8px;
+    }
+    .case-body {
+      font-size: 15px;
+      margin-top: 0;
+    }
+    .case-body h3 {
+      font-size: 25px;
+    }
+    .project {
+      flex-direction: column;
+    }
+    .thumbnail {
+      width: 100%;
+      margin: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .fields {
+      display: grid;
+    }
+    .numbers {
+      gap: 18px;
+    }
+    .numbers p {
+      font-size: 13px;
+    }
+    .credential h3 {
+      font-size: 16px;
+    }
+    .email-line {
+      gap: 5px;
+    }
+    .email-line a {
+      font-size: 14px;
+    }
+    .contact-info .btn {
+      margin-top: 22px;
+    }
+    .school,
+    .credential {
+      gap: 14px;
+    }
+  }
+  @media (max-width: 480px) {
+    header,
+    .scrolled header {
+      height: 69px;
+    }
+    .brand img {
+      width: 40px;
+    }
+    .brand {
+      font-size: 21px;
+    }
+    .menu {
+      margin: 0 -9px 0 10px;
+    }
+    .contact-link {
+      font-size: 12px;
+    }
+    .hero-actions {
+      gap: 10px;
+    }
+    .hero-actions .btn {
+      padding-inline: 0;
+      gap: 9px;
+      flex: 1;
+      font-size: clamp(11px, 3.25vw, 14px);
+    }
+    .hero-actions .primary {
+      flex: 1.15;
+    }
+    .hero-actions .btn svg {
+      width: 16px;
+    }
+    .hero-copy .eyebrow {
+      font-size: clamp(8px, 2.3vw, 10px);
+    }
+    .intro {
+      max-width: 96%;
+    }
+    form {
+      padding: 20px;
+    }
+    .case-links {
+      gap: 9px;
+    }
+    .case-links .btn {
+      font-size: 12px;
+    }
+  }
+  @media (max-height: 740px) and (min-width: 701px) {
+    .hero-wrap {
+      padding: 105px 0 94px;
+    }
+    h1 {
+      font-size: min(7.3vw, 12vh);
+      margin: 12px 0 20px;
+    }
+    .hero-actions {
+      margin-top: 24px;
+    }
+    .hero-foot,
+    .controls {
+      bottom: 24px;
+    }
+    .scroll-link {
+      bottom: -24px;
+    }
+    .hero-actions .btn {
+      min-height: 49px;
+    }
+    .intro {
+      font-size: 16px;
+    }
+  }
+  @media (max-width: 700px), (max-aspect-ratio: 3/4) and (max-width: 990px) {
+    .art-1 .panorama {
+      top: 7%;
+      left: -16%;
+      width: 130%;
+      height: 82%;
+      --position: 58.8% 12%;
+      mask-image: linear-gradient(transparent, #000 7%, #000 78%, transparent);
+    }
+    .art-1 .shade {
+      background:
+        linear-gradient(
+          180deg,
+          #090a0ee8,
+          transparent 20%,
+          #08090d05 34%,
+          #0a0a0ebe 63%,
+          #09090def 84%,
+          #09090efa
+        ),
+        linear-gradient(90deg, #08090eac, #08090e10 68%, #08090e08 98%);
+    }
+    .ronin {
+      left: 75%;
+      height: min(40svh, 87vw);
+      bottom: auto;
+      top: 27%;
+      filter: brightness(0.88) contrast(1.1) saturate(1.3);
+      mask-image: linear-gradient(#000 37%, transparent 92%);
+    }
+    .hero-wrap {
+      align-items: flex-end;
+      padding-bottom: max(114px, 15svh);
+    }
+    .hero-copy {
+      margin: 0;
+      text-shadow: 0 2px 12px #05050891;
+    }
+    .hero-copy .eyebrow {
+      color: #fbd4a6;
+      text-shadow: 0 1px 5px #090909;
+    }
+    .hero-copy .intro {
+      text-shadow: 0 1px 5px #090909;
+    }
+    h1 {
+      font-size: min(14.5vw, 8.4svh);
+      margin: 14px 0 18px;
+    }
+    .about-copy,
+    .timeline,
+    .recognition {
+      color: #e5e3e0;
+    }
+    .art-6 .shade,
+    .art-3 .shade,
+    .art-2 .shade,
+    .art-7 .shade {
+      background:
+        linear-gradient(90deg, #090a0fea, #090a0fb7),
+        linear-gradient(#07080bd9, transparent 36%, #08090da6);
+    }
+    .scrolled .controls {
+      top: 14px;
+      bottom: auto;
+      z-index: 22;
+      right: calc(var(--edge) + 45px);
+      padding: 0;
+      background: none;
+    }
+    .scrolled .contact-link {
+      display: none;
+    }
+    .scrolled .menu {
+      margin-left: auto;
+    }
+  }
+  @media (max-height: 735px) and (max-width: 700px) {
+    .hero-wrap {
+      padding-bottom: 89px;
+    }
+    .ronin {
+      top: 24%;
+    }
+    .intro {
+      font-size: 14px;
+    }
+    .hero-actions {
+      margin-top: 20px;
+    }
+  }
+  @media (max-height: 600px) {
+    .hero-wrap {
+      padding: 96px 0 95px;
+    }
+    .hero-copy {
+      margin-top: 0;
+    }
+    .scrolled header,
+    header {
+      height: 64px;
+      background: #080a0edf;
+    }
+    .art-1 .panorama {
+      height: 110%;
+    }
+    .markers a {
+      height: 24px;
+    }
+    .controls,
+    .scrolled .controls {
+      bottom: 13px;
+    }
+    .scrolled .controls {
+      height: 36px;
+    }
+    .scroll-link {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

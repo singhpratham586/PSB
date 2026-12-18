@@ -1,0 +1,270 @@
+@layer components {
+  .world,
+  .scene,
+  .panorama,
+  .panorama img,
+  .mist,
+  .shade,
+  .weather,
+  .light-snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+  .world {
+    --mx: 0;
+    --my: 0;
+    z-index: 0;
+    background: #090b0e;
+    isolation: isolate;
+  }
+  .scene,
+  .panorama,
+  .panorama img,
+  .mist,
+  .shade {
+    position: absolute;
+  }
+  .scene {
+    background: #0b0c11;
+  }
+  .scene:not(:first-child) {
+    opacity: 0;
+    visibility: hidden;
+  }
+  html:not(.enhanced) .scene.current {
+    opacity: 1;
+    visibility: visible;
+  }
+  .panorama {
+    inset: -3%;
+    width: 106%;
+    height: 106%;
+  }
+  .panorama img {
+    object-fit: cover;
+    object-position: var(--position, 50% 50%);
+    filter: var(--tone, none);
+  }
+  .far {
+    transform: scale(1.02) translate3d(calc(var(--mx) * -5px), calc(var(--my) * -4px), 0);
+  }
+  .middle {
+    mask-image: linear-gradient(to bottom, transparent 18%, #000 46%, #000 78%, transparent 92%);
+    transform: scale(1.02) translate3d(calc(var(--mx) * -11px), calc(var(--my) * -9px), 0);
+  }
+  .near {
+    mask-image:
+      linear-gradient(to bottom, transparent 57%, #000 84%),
+      linear-gradient(95deg, #000 2%, transparent 28%, transparent 73%, #000 97%);
+    transform: scale(1.02) translate3d(calc(var(--mx) * -21px), calc(var(--my) * -15px), 0);
+  }
+  .mist {
+    inset: 24% -20% 5%;
+    width: 140%;
+    height: 65%;
+    opacity: 0.56;
+    background:
+      radial-gradient(ellipse 35% 22% at 60% 46%, #d6e1ed87, transparent),
+      radial-gradient(ellipse 25% 13% at 59% 56%, #c3cbd678, transparent),
+      radial-gradient(ellipse 41% 22% at 28% 74%, #d7e4f49e, transparent);
+    filter: blur(10px);
+  }
+  .playing .current .mist {
+    animation: wind 19s ease-in-out infinite alternate;
+  }
+  .shade {
+    background:
+      linear-gradient(90deg, #090b10fa 0%, #090b10ed 28%, #090b10b3 50%, #11131a0d 78%),
+      linear-gradient(#08090dde, transparent 29%, transparent 70%, #08090dcc);
+  }
+  .art-1 {
+    --position: 55% 12%;
+    --tone: saturate(1.2) contrast(1.045) brightness(1.16);
+  }
+  .art-1 .panorama {
+    inset: 8% -10% -5% 5%;
+    width: 105%;
+    height: 97%;
+    mask-image: linear-gradient(transparent, #000 5%);
+    background: #333;
+  }
+  .art-1 .middle {
+    mask-image: linear-gradient(transparent 21%, #000 43%, #000 70%, transparent 85%);
+  }
+  .art-1 .near {
+    mask-image:
+      linear-gradient(transparent 72%, #000 87%),
+      linear-gradient(109deg, black 22%, transparent 42%, transparent 75%, black 90%);
+  }
+  .art-1 .mist {
+    opacity: 0.78;
+  }
+  .art-1 .shade {
+    background:
+      linear-gradient(
+        90deg,
+        #090a0cf7 5%,
+        #090a0ce3 17%,
+        #0a0b0ec9 32%,
+        #0c0d1075 47%,
+        #0f101416 63%,
+        transparent 73%,
+        #07080c40 98%
+      ),
+      linear-gradient(
+        180deg,
+        #090b0df5 0%,
+        #0b0c0f82 8%,
+        #19181b14 19%,
+        transparent 34%,
+        transparent 63%,
+        #07080b4d 83%,
+        #08090cf7 100%
+      );
+  }
+  .ronin {
+    position: absolute;
+    height: min(60vh, 48vw);
+    width: auto;
+    max-width: none;
+    left: 72%;
+    bottom: -2%;
+    transform: translate3d(calc(-39% - var(--mx) * 37px), calc(var(--my) * -20px), 0);
+    filter: brightness(0.84) contrast(1.13) saturate(1.28) drop-shadow(0px 8px 14px #09091044);
+    mask-image: linear-gradient(#000 93%, transparent);
+  }
+  .art-6 .panorama,
+  .art-7 .panorama {
+    left: 43%;
+    width: 60%;
+    mask-image: linear-gradient(90deg, transparent, #000 26%);
+  }
+  .art-6 {
+    --position: 50% 26%;
+    --tone: saturate(0.96) brightness(0.91);
+  }
+  .art-4 {
+    --position: 73% 30%;
+  }
+  .art-4 .shade,
+  .art-5 .shade {
+    background:
+      linear-gradient(115deg, #080a0ff2 4%, #0b0c10ba 45%, #07090f66 80%),
+      linear-gradient(#090a0dda, transparent 35%, #090b11b0 90%);
+  }
+  .art-5 {
+    --position: 40% 42%;
+  }
+  .art-5 .panorama {
+    transform: scaleX(-1);
+  }
+  .art-3 {
+    --position: 68% 50%;
+  }
+  .art-3 .shade {
+    background:
+      linear-gradient(90deg, #0b0c10f7 0%, #101115e3 33%, #090b10a3 50%, #10101111 78%),
+      linear-gradient(#08090dde, transparent 29%, transparent 70%, #08090dcc);
+  }
+  .art-2 {
+    --position: 68% 50%;
+    --tone: hue-rotate(42deg) saturate(0.75);
+  }
+  .art-7 {
+    --position: 50% 67%;
+  }
+  .art-7 .panorama {
+    left: 7%;
+    width: 63%;
+    mask-image: linear-gradient(90deg, transparent, #000 30%, #000 80%, transparent);
+  }
+  .art-7 .shade {
+    background:
+      linear-gradient(90deg, #090b10ea, #090b10e6 23%, #090b1020 48%, #090b10ad 70%),
+      linear-gradient(#090b10db, #090b1059 25%, transparent 50%, #090b10e6);
+  }
+  .lanterns {
+    position: absolute;
+    inset: 0;
+  }
+  .lanterns i {
+    display: block;
+    position: absolute;
+    left: 64%;
+    top: 35%;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(ellipse, #ff8c3477, transparent 68%);
+    box-shadow: 0 0 65px 12px #ff522534;
+    border-radius: 50%;
+    mix-blend-mode: screen;
+  }
+  .lanterns i:nth-child(2) {
+    left: 32%;
+    top: 61%;
+  }
+  .lanterns i:nth-child(3) {
+    left: 64%;
+    top: 46%;
+  }
+  .playing .current .lanterns i {
+    animation: flicker 2.8s infinite alternate;
+  }
+  .weather,
+  .light-snow {
+    z-index: 2;
+  }
+  .weather * {
+    pointer-events: none !important;
+  }
+  .enhanced .scene.distant {
+    display: none;
+  }
+  .light-snow {
+    background-image:
+      radial-gradient(2px 2px at 38px 46px, #fffe, transparent),
+      radial-gradient(1.7px 1.7px at 13px 97px, #fffa, transparent),
+      radial-gradient(2.8px 2.8px at 77px 154px, #fffb, transparent),
+      radial-gradient(2px 2px at 40px 112px, #fff9, transparent);
+    background-size:
+      191px 251px,
+      284px 317px,
+      377px 299px,
+      480px 372px;
+    animation: snow 19s linear infinite;
+  }
+  @keyframes snow {
+    100% {
+      background-position:
+        191px 753px,
+        284px 634px,
+        377px 1196px,
+        480px 1116px;
+    }
+  }
+  @keyframes wind {
+    0% {
+      transform: translateX(-9%);
+    }
+    100% {
+      transform: translateX(10%) translateY(4%);
+    }
+  }
+  @keyframes flicker {
+    0%,
+    38%,
+    100% {
+      opacity: 0.44;
+    }
+    31%,
+    45%,
+    82% {
+      opacity: 1;
+    }
+  }
+}
