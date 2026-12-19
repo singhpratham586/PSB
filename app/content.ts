@@ -22,9 +22,9 @@ export const skills = [
   },
   {
     name: 'AI & Machine Learning',
-    items: 'Gemini API · Structured output validation · AI integration',
+    items: 'Isolation Forest · scikit-learn · Gemini API',
     detail:
-      'In RevivePay, Gemini recommends a retry strategy. The application validates the JSON and applies its own rules before any payment can proceed.',
+      'I use Isolation Forest to flag unusual transfers in FraudAtlas. In RevivePay, Gemini suggests a retry strategy and a separate policy service checks eligibility.',
   },
   {
     name: 'Backend Engineering',
@@ -53,7 +53,165 @@ export const skills = [
 ]
 export const projects = [
   {
+    name: 'RevivePay',
+    type: 'Payment recovery',
+    date: 'Sep – Dec 2026',
+    summary:
+      'Simulate a failed subscription payment and follow each retry decision from the first alert to recovery.',
+    image: '3',
+    alt: 'RevivePay recovery dashboard with revenue trends, recent cases and failure reasons',
+    repo: links.github + '/Revive_pay',
+    demo: 'https://revive-pay-beta.vercel.app/',
+    demoNote: 'The simulator uses sample payments. No money moves.',
+    stack: [
+      'React',
+      'TypeScript',
+      'Recharts',
+      'NestJS',
+      'Prisma',
+      'PostgreSQL',
+      'Redis',
+      'BullMQ',
+      'Gemini API',
+      'Jest',
+    ],
+    problem:
+      'A bank outage and an expired card can both cause a payment to fail. Retrying may help after an outage, but an expired card needs attention from the customer. Operators need to see which action the system chose and why.',
+    architecture:
+      'NestJS verifies signed payment events and records each case in PostgreSQL. Gemini can suggest a recovery strategy. The policy service checks the mandate, amount, opt-outs and retry limits before BullMQ schedules any work.',
+    flow: [
+      ['Failure event', 'Webhook'],
+      ['Policy checks', 'NestJS'],
+      ['Retry timer', 'BullMQ'],
+      ['Audit trail', 'PostgreSQL'],
+    ],
+    features: [
+      'A dashboard showing revenue recovered, revenue at risk and the most common failure reasons.',
+      'Single and batch simulations with an eight-stage timeline for each payment.',
+      'Automatic retries only when both the organization and the payment provider are in sandbox mode.',
+    ],
+    challenge:
+      'A customer can opt out while a retry is waiting in the queue. I recheck eligibility when the timer fires and reuse the same idempotency key if a worker repeats an attempt. That protects against both stale approvals and duplicate charges.',
+  },
+  {
+    name: 'FraudAtlas',
+    type: 'Transaction risk analysis',
+    date: 'Oct – Dec 2026',
+    summary:
+      'Investigate suspicious UPI transfers, trace shared recipients and see why a payment was flagged.',
+    image: '4',
+    alt: 'FraudAtlas landing page with payment routes across a blue globe',
+    detailImage: 'fraudatlas-network',
+    detailAlt:
+      'FraudAtlas network linking senders to a shared recipient with the selected account’s risk signals',
+    repo: links.github + '/FraudAtlas',
+    demo: 'https://fraudatlas.vercel.app/',
+    demoNote: 'Choose “Explore dashboard” for guest access to 5,000 synthetic payments.',
+    stack: [
+      'React',
+      'TypeScript',
+      'Recharts',
+      'FastAPI',
+      'Python',
+      'pandas',
+      'scikit-learn',
+      'SQLAlchemy',
+      'PostgreSQL',
+    ],
+    problem:
+      'A payment can look ordinary in isolation. A burst of transfers to the same recipient tells a different story. Analysts need to see those connections and understand which signals triggered an alert.',
+    architecture:
+      'FastAPI validates transaction data. Python combines amount outliers, Isolation Forest scores and changes in transfer frequency into a risk score. The React dashboard shows each method’s contribution alongside the payment network.',
+    flow: [
+      ['Payments', 'Synthetic data'],
+      ['Validation', 'FastAPI'],
+      ['Risk score', 'Python'],
+      ['Review', 'React'],
+    ],
+    features: [
+      'An interactive network for tracing payments between senders and recipients.',
+      'A detection lab for comparing false positives and missed cases against synthetic labels.',
+      'A private review history for signed-in analysts, including the reasons behind their decisions.',
+    ],
+    challenge:
+      'Changing an alert threshold can flood the review queue. I used the same scoring engine for the ledger, uploaded files and what-if scenarios, then kept experimental results separate so analysts can compare thresholds without changing open cases.',
+  },
+  {
+    name: 'PixelForge Studio',
+    type: 'Browser development tools',
+    date: 'Dec 2026',
+    summary:
+      'Build a small website, preview it at three screen sizes and write its README in the same workspace.',
+    image: '5',
+    alt: 'PixelForge Studio’s retro purple workspace entrance with a pixel cat and green crescent moon',
+    repo: links.github + '/pixelforge-studio',
+    demo: 'https://pixelforge-studio-ruddy.vercel.app/',
+    demoNote: 'The studio requires email verification before you can open the editor.',
+    stack: ['JavaScript', 'HTML', 'CSS', 'Monaco Editor', 'Supabase Auth', 'PostgreSQL'],
+    problem:
+      'A quick front-end experiment often involves setting up a project, switching between an editor and a browser, then finding a way to share the result. I wanted to do all three in one tab.',
+    architecture:
+      'A JavaScript workspace manages HTML, CSS and JavaScript files and updates a live preview. The browser saves drafts locally. Supabase handles sign-in and stores cloud projects in PostgreSQL with row-level access policies.',
+    flow: [
+      ['Edit files', 'Monaco'],
+      ['Combine', 'JavaScript'],
+      ['Preview', 'Browser'],
+      ['Export', 'HTML or ZIP'],
+    ],
+    features: [
+      'Starter templates and live previews for desktop, tablet and phone layouts.',
+      'A Markdown editor with a side-by-side README preview.',
+      'ZIP import and export, plus a standalone HTML download for sharing a prototype.',
+    ],
+    challenge:
+      'A failed editor download could leave someone staring at a blank workspace. I added a plain text editor as a fallback for Monaco and kept local autosave independent of cloud storage.',
+  },
+  {
+    name: 'InvoNest',
+    type: 'Accounts receivable',
+    date: 'Oct 2026',
+    summary:
+      'Find invoices likely to be paid late, schedule reminders and see how delays affect cash flow.',
+    image: '6',
+    alt: 'InvoNest homepage with collection statistics and a payment reminder preview',
+    detailImage: 'invonest-overview',
+    detailAlt:
+      'InvoNest dashboard showing outstanding invoices, recovery rate, balances at risk and cash runway',
+    repo: links.github + '/Invonest',
+    demo: 'https://invonest-frontend.vercel.app/',
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'NestJS',
+      'Prisma',
+      'PostgreSQL',
+      'BullMQ',
+      'Redis',
+      'Gemini API',
+    ],
+    problem:
+      'An invoice due on Friday may arrive weeks later. Finance teams need to know which customers tend to pay late, who needs a reminder and how much cash will be available in the meantime.',
+    architecture:
+      'A Next.js dashboard connects to a NestJS API. The API imports invoices, stores ledger entries in PostgreSQL through Prisma and uses payment history to estimate delays. Background jobs handle scheduled follow-ups.',
+    flow: [
+      ['Invoices', 'PDF or sync'],
+      ['Ledger', 'PostgreSQL'],
+      ['Delay risk', 'NestJS'],
+      ['Follow-up', 'Reminders'],
+    ],
+    features: [
+      'PDF invoice extraction and accounting integrations including QuickBooks and Xero.',
+      'Customer payment histories, late-payment risk estimates and cash runway forecasts.',
+      'Scheduled email and WhatsApp reminders with payment links.',
+    ],
+    challenge:
+      'A cash-flow answer needs to agree with the figures on the dashboard. I calculate the report from the ledger first, then give Gemini those figures to explain when a user asks a question.',
+  },
+  {
     name: 'TradeVector',
+    image: '1',
     type: 'Trading research & paper trading',
     date: 'Dec 2026',
     summary:
@@ -94,6 +252,7 @@ export const projects = [
   },
   {
     name: 'Meridian Finance',
+    image: '2',
     type: 'Financial analytics',
     date: 'Dec 2026',
     summary:
@@ -130,45 +289,5 @@ export const projects = [
     ],
     challenge:
       'Parsing a large ledger and running Python can interrupt interaction. I moved that work off the main thread so the dashboard can stay responsive and the imported data can stay local.',
-  },
-  {
-    name: 'RevivePay',
-    type: 'AI-assisted payment recovery',
-    date: 'Sep 2026',
-    summary:
-      'Coordinate failed payment retries with an eight-stage workflow and a traceable record of each decision.',
-    alt: 'RevivePay simulator showing a recovery pipeline and sample payment metrics',
-    repo: links.github + '/Revive_pay',
-    demo: 'https://revive-pay-beta.vercel.app/',
-    stack: [
-      'TypeScript',
-      'NestJS',
-      'Node.js',
-      'PostgreSQL',
-      'Prisma',
-      'Redis',
-      'BullMQ',
-      'Gemini API',
-      'JWT',
-      'RBAC',
-      'Jest',
-    ],
-    problem:
-      'Retrying a failed recurring payment can trigger duplicate charges if the same event arrives more than once. Each retry also needs a clear authorization decision.',
-    architecture:
-      'NestJS verifies incoming webhooks and tracks transaction state in PostgreSQL through Prisma. Redis and BullMQ schedule asynchronous work. Gemini 2.5 Flash proposes a strategy while deterministic rules control execution.',
-    flow: [
-      ['Webhook', 'HMAC'],
-      ['Recovery job', 'BullMQ'],
-      ['Risk checks', 'NestJS'],
-      ['Audit log', 'PostgreSQL'],
-    ],
-    features: [
-      'An eight-stage transaction state machine and asynchronous retry jobs.',
-      'Validated AI recommendations with deterministic fallbacks.',
-      'HMAC verification and SHA-256 hash chains for traceable audit records.',
-    ],
-    challenge:
-      'An AI recommendation must never authorize a debit. I separated recommendations from execution, validated the model’s JSON output and made payment execution idempotent.',
   },
 ]

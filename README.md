@@ -2,7 +2,7 @@
 
 [Visit the live portfolio](https://pratham-singh-bisht.vercel.app/)
 
-Explore three software projects through seven illustrated landscapes. Each case study includes a screenshot, an architecture diagram and an engineering challenge.
+Explore [six software projects](https://pratham-singh-bisht.vercel.app/#projects) through seven illustrated landscapes. Each case study includes a screenshot, an architecture diagram and an engineering challenge.
 
 ![Portfolio preview](public/social.jpg)
 
@@ -29,6 +29,8 @@ Run `npm test` for TypeScript checks. Run `npm run build` to generate the static
 | `public` | PDF, social preview, crest, landscapes and project images |
 
 ## Hosting
+
+Vercel builds and deploys the production portfolio when changes reach the `main` branch of [singhpratham586/PSB](https://github.com/singhpratham586/PSB).
 
 Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin before the production build. The build also accepts Vercel's production URL. This supplies the canonical address and absolute social preview URLs. In a local build the preview image uses a root-relative path.
 

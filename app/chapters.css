@@ -248,6 +248,11 @@
   .case-links .btn {
     min-height: 46px;
   }
+  #demo-note {
+    margin: -16px 0 24px;
+    font-size: 14px;
+    color: var(--gold);
+  }
   .flow {
     display: flex;
     gap: 26px;

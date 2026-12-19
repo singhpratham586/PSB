@@ -311,6 +311,10 @@
     .case-body h3 {
       font-size: 25px;
     }
+    .case-body h2 {
+      font-size: clamp(31px, 9vw, 39px);
+      line-height: 1.25;
+    }
     .project {
       flex-direction: column;
     }
@@ -388,9 +392,11 @@
     }
     .case-links {
       gap: 9px;
+      flex-wrap: wrap;
     }
     .case-links .btn {
       font-size: 12px;
+      flex: 1 0 auto;
     }
   }
   @media (max-height: 740px) and (min-width: 701px) {
@@ -535,6 +541,34 @@
       height: 36px;
     }
     .scroll-link {
+      display: none;
+    }
+  }
+  @media (min-width: 991px), (min-width: 701px) and (aspect-ratio > 3/4) {
+    .scrolled .controls {
+      right: calc(var(--edge) - 17px);
+      flex-direction: column;
+      padding: 3px;
+      gap: 0;
+      height: auto;
+    }
+    .scrolled .sound,
+    .scrolled .pause {
+      width: 36px;
+      height: 38px;
+      justify-content: center;
+    }
+    .scrolled .sound > span:last-child {
+      display: none;
+    }
+    .scrolled .pause {
+      border: 0;
+      border-top: 1px solid #fff4;
+      padding: 0;
+    }
+  }
+  @media (max-height: 400px) {
+    .markers {
       display: none;
     }
   }

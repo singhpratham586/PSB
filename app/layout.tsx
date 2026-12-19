@@ -16,7 +16,7 @@ const display = localFont({
 })
 const title = 'Pratham Singh Bisht | Software Development Engineer'
 const description =
-  'Explore my work in trading systems, in-browser financial analytics and AI-assisted payment recovery, along with my education and leadership at SRMIST.'
+  'Explore six software projects by Pratham Singh Bisht, from fraud detection and payment recovery to trading systems, cash flow analysis and a browser code editor.'
 const host =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL && 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL)

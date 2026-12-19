@@ -12,7 +12,16 @@ The primary landscapes come from the seven images supplied with this project. Fi
 | Blossom temple | 2 | Achievements and certifications |
 | Lanterns and water | 7 | Contact |
 
-Project details come from the supplied résumé and linked repositories. TradeVector’s screenshot comes from [its repository](https://github.com/singhpratham586/tradevector/blob/main/docs/terminal.png). The other screenshots show the public [Meridian Finance](https://meridian-finance-umber.vercel.app/) and [RevivePay](https://revive-pay-beta.vercel.app/) demo interfaces. The diagrams summarize the documented project flows.
+Project details and diagrams draw on the supplied résumé and the linked repositories. The gallery uses WebP versions of the following screenshots.
+
+| Project | Screenshot sources |
+| --- | --- |
+| RevivePay | [Recovery overview](https://github.com/singhpratham586/Revive_pay/blob/main/docs/images/dashboard-dark.png) |
+| FraudAtlas | [Homepage](https://fraudatlas.vercel.app/) and [transaction network](https://github.com/singhpratham586/FraudAtlas/blob/main/docs/images/network.jpg) |
+| PixelForge Studio | [Studio entrance](https://pixelforge-studio-ruddy.vercel.app/) |
+| InvoNest | [Homepage](https://invonest-frontend.vercel.app/) and [financial dashboard](https://github.com/singhpratham586/Invonest/blob/main/docs/screenshots/overview.png) |
+| TradeVector | [Trading terminal](https://github.com/singhpratham586/tradevector/blob/main/docs/terminal.png) |
+| Meridian Finance | [Demo dashboard](https://meridian-finance-umber.vercel.app/) |
 
 The original crest is in `public/crest.svg`. Typography uses Manrope and Shippori Mincho. See `licenses` for the font licenses.
 

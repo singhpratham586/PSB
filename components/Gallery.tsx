@@ -70,7 +70,7 @@ export function Gallery() {
                 loading="lazy"
                 width="1440"
                 height="910"
-                src={'/projects/' + (i + 1) + '.webp'}
+                src={'/projects/' + p.image + '.webp'}
                 alt={p.alt}
               />
             </span>
@@ -99,6 +99,7 @@ export function Gallery() {
 function CaseStudy({ index, close, next }: { index: number; close: () => void; next: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const p = projects[index]
+  const screenshot = p.detailImage ?? p.image
   useEffect(() => {
     const dialog = ref.current!,
       lastFocus = document.activeElement as HTMLElement
@@ -141,18 +142,25 @@ function CaseStudy({ index, close, next }: { index: number; close: () => void; n
               Repository
             </a>
             {p.demo && (
-              <a className="btn primary" href={p.demo} target="_blank" rel="noreferrer">
+              <a
+                className="btn primary"
+                href={p.demo}
+                target="_blank"
+                rel="noreferrer"
+                aria-describedby={p.demoNote ? 'demo-note' : undefined}
+              >
                 Live demo <ArrowUpRight />
               </a>
             )}
           </div>
+          {p.demoNote && <p id="demo-note">{p.demoNote}</p>}
           <a
-            href={'/projects/' + (index + 1) + '.webp'}
+            href={'/projects/' + screenshot + '.webp'}
             target="_blank"
             rel="noreferrer"
             aria-label={'Open ' + p.name + ' screenshot at full size'}
           >
-            <img width="1440" height="910" src={'/projects/' + (index + 1) + '.webp'} alt={p.alt} />
+            <img src={'/projects/' + screenshot + '.webp'} alt={p.detailAlt ?? p.alt} />
           </a>
           <h3>The problem</h3>
           <p>{p.problem}</p>
@@ -163,7 +171,7 @@ function CaseStudy({ index, close, next }: { index: number; close: () => void; n
               <li key={name}>
                 <b>{name}</b>
                 {tech}
-                {i < 3 && <ArrowRight size={16} />}
+                {i < p.flow.length - 1 && <ArrowRight size={16} />}
               </li>
             ))}
           </ol>
