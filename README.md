@@ -2,7 +2,7 @@
 
 [Visit the live portfolio](https://pratham-singh-bisht.vercel.app/)
 
-Explore [six software projects](https://pratham-singh-bisht.vercel.app/#projects) through seven illustrated landscapes. Each case study includes a screenshot, an architecture diagram and an engineering challenge.
+Explore [seven software projects](https://pratham-singh-bisht.vercel.app/#projects), starting with [QuantLab](https://quantlab-lovat.vercel.app/), a browser-based research terminal for backtesting trading strategies. Each case study includes a screenshot, an architecture diagram and an engineering challenge.
 
 ![Portfolio preview](public/social.jpg)
 

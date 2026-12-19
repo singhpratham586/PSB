@@ -16,6 +16,7 @@ Project details and diagrams draw on the supplied résumé and the linked reposi
 
 | Project | Screenshot sources |
 | --- | --- |
+| QuantLab | [Research terminal overview](https://github.com/singhpratham586/QuantLab/blob/main/docs/overview.png) |
 | RevivePay | [Recovery overview](https://github.com/singhpratham586/Revive_pay/blob/main/docs/images/dashboard-dark.png) |
 | FraudAtlas | [Homepage](https://fraudatlas.vercel.app/) and [transaction network](https://github.com/singhpratham586/FraudAtlas/blob/main/docs/images/network.jpg) |
 | PixelForge Studio | [Studio entrance](https://pixelforge-studio-ruddy.vercel.app/) |

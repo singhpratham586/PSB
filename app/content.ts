@@ -53,6 +53,36 @@ export const skills = [
 ]
 export const projects = [
   {
+    name: 'QuantLab',
+    type: 'Quantitative research',
+    date: 'Dec 2026',
+    summary:
+      'Backtest a trading rule on daily prices, inspect each simulated trade and see how much fees and slippage change the result.',
+    image: 'quantlab',
+    alt: 'QuantLab showing simulated portfolio equity against a benchmark, a risk summary and recent backtests',
+    repo: links.github + '/QuantLab',
+    demo: 'https://quantlab-lovat.vercel.app/',
+    demoNote: 'Built-in prices are synthetic. The terminal simulates trades and never places real orders.',
+    stack: ['TypeScript', 'Next.js', 'React', 'Web Workers', 'SVG', 'Local Storage', 'Playwright'],
+    problem:
+      'A backtest can look profitable because it assumes a trader could buy at a price they only knew after the market closed. Even a small difference between the expected price and the actual fill can change the result.',
+    architecture:
+      'The browser reads daily prices from a CSV or generates a sample series. A Web Worker runs the strategy and updates cash and holdings after each fill. The charts, order log and downloadable report all use the same result.',
+    flow: [
+      ['Daily prices', 'CSV or sample'],
+      ['Signal', 'Market close'],
+      ['Fill', 'Later open'],
+      ['Results', 'Charts & JSON'],
+    ],
+    features: [
+      'Compare nine strategy presets and test how changes to their settings affect results.',
+      'Trace each order from the signal date to the fill price, including spread, slippage and commission.',
+      'Export the prices, settings and trade log as JSON to reproduce a run. Imported prices stay in the browser.',
+    ],
+    challenge:
+      'I separated signal time from execution time so a rule that uses today’s closing price can trade no earlier than the next open. I applied the same delay and costs to the buy-and-hold benchmark so the comparison stays fair.',
+  },
+  {
     name: 'RevivePay',
     type: 'Payment recovery',
     date: 'Sep – Dec 2026',
